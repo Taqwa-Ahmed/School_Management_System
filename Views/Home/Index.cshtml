@@ -1,0 +1,302 @@
+﻿@model School_Management_System.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Greenwood Academy";
+}
+
+<!-- Hero -->
+<div class="container py-5">
+    <div class="row align-items-center g-5 py-4">
+        <div class="col-lg-6">
+            <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+                ⭐ Ranked #1 Private School in the Region
+            </span>
+            <h1 class="display-3 fw-bold mb-3 text-dark">Shaping Tomorrow's<br /><span style="color:#2563EB;">Leaders</span> Today</h1>
+            <p class="lead text-secondary mb-4">
+                A premier educational institution committed to academic excellence, character development, and preparing students for a rapidly evolving world.
+            </p>
+            <div class="d-flex gap-3">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-4 rounded-3 fw-semibold">
+                    🎓 Enroll Now
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary btn-lg px-4 rounded-3 fw-semibold">
+                    &rarr; Access Portal
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="rounded-4 position-relative overflow-hidden" style="min-height: 380px;">
+                <!-- Your background image -->
+                <img src="~/images/school.jpeg" alt="School Banner" class="w-100 h-100 position-absolute top-0 start-0 object-fit-cover" />
+
+                <!-- Top-right Students card -->
+                <div class="bg-white p-3 rounded-3 shadow-sm d-inline-flex align-items-center gap-3 position-absolute top-0 end-0 m-4" style="z-index: 2;">
+                    <div class="bg-warning-subtle rounded-3 p-2"><i class="fa-solid fa-users text-warning fs-5"></i></div>
+                    <div>
+                        <div class="fw-bold fs-5 text-dark">@Model.TotalStudents.ToString("N0")+</div>
+                        <div class="text-muted small">Students</div>
+                    </div>
+                </div>
+
+                <!-- Bottom-left Graduation Rate card -->
+                <div class="bg-white p-3 rounded-3 shadow-sm d-inline-flex align-items-center gap-3 position-absolute bottom-0 start-0 m-4" style="z-index: 2;">
+                    <div class="bg-success-subtle rounded-3 p-2"><i class="fa-solid fa-award text-success fs-5"></i></div>
+                    <div>
+                        <div class="fw-bold fs-5 text-dark">98%</div>
+                        <div class="text-muted small">Graduation Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Bar (real data) -->
+<div class="container pb-5">
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-4 text-center bg-white shadow-sm h-100">
+                <div class="bg-primary-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-users text-primary fs-4"></i></div>
+                <div class="fs-3 fw-bold text-dark">@Model.TotalStudents.ToString("N0")+</div>
+                <div class="text-muted small">Students Enrolled</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-4 text-center bg-white shadow-sm h-100">
+                <div class="bg-warning-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-graduation-cap text-warning fs-4"></i></div>
+                <div class="fs-3 fw-bold text-dark">@Model.TotalTeachers+</div>
+                <div class="text-muted small">Expert Teachers</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-4 text-center bg-white shadow-sm h-100">
+                <div class="bg-success-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-book-open text-success fs-4"></i></div>
+                <div class="fs-3 fw-bold text-dark">@Model.TotalSubjects+</div>
+                <div class="text-muted small">Subjects Offered</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-4 text-center bg-white shadow-sm h-100">
+                <div class="bg-primary-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-medal text-primary fs-4"></i></div>
+                <div class="fs-3 fw-bold text-dark">98%</div>
+                <div class="text-muted small">Graduation Rate</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div id="features" class="container py-5">
+    <div class="text-center mb-5">
+        <span class="text-primary text-uppercase fw-bold small">OUR PLATFORM</span>
+        <h2 class="fw-bold display-6 mt-1">Everything You Need in One System</h2>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">A comprehensive school management platform designed for students, teachers, parents, and administrators.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-primary-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-users text-primary fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Student Management</h5>
+                <p class="text-muted small mb-0">Complete student profiles, enrollment tracking, and academic history in one place.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-warning-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-graduation-cap text-warning fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Teacher Profiles</h5>
+                <p class="text-muted small mb-0">Manage teacher assignments, qualifications, and performance analytics.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-success-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-clipboard-check text-success fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Attendance Tracking</h5>
+                <p class="text-muted small mb-0">Real-time attendance with color-coded status and automated reports.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-primary-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-award text-primary fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Grades &amp; Reports</h5>
+                <p class="text-muted small mb-0">Digital gradebook with GPA calculation and automated report cards.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-info-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-calendar-days text-info fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Smart Timetable</h5>
+                <p class="text-muted small mb-0">Dynamic weekly scheduling with conflict detection and room allocation.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 h-100 border rounded-4 bg-white shadow-sm">
+                <div class="bg-warning-subtle rounded-3 d-inline-flex p-3 mb-3"><i class="fa-solid fa-bullhorn text-warning fs-4"></i></div>
+                <h5 class="fw-bold text-dark">Announcements</h5>
+                <p class="text-muted small mb-0">Broadcast news, events, and urgent updates to the entire school community.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Faculty (real data) -->
+<div id="teachers" class="container py-5">
+    <div class="text-center mb-5">
+        <span class="text-primary text-uppercase fw-bold small">OUR FACULTY</span>
+        <h2 class="fw-bold display-6 mt-1">Meet Our Exceptional Teachers</h2>
+    </div>
+    <div class="row g-4">
+        @if (Model.Teachers.Any())
+        {
+            foreach (var teacher in Model.Teachers)
+            {
+                <div class="col-md-3">
+                    <div class="border rounded-4 overflow-hidden h-100 bg-white shadow-sm">
+                        <div class="bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold" style="height: 140px; font-size: 2rem;">
+                            @(teacher.User != null && teacher.User.FullName.Length > 0 ? teacher.User.FullName.Substring(0, 1) : "T")
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1 text-dark">@(teacher.User?.FullName ?? "Faculty Member")</h6>
+                            <p class="text-muted small mb-2">@(teacher.Specialization ?? "Educator")</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                @foreach (var subject in teacher.Subjects.Take(3))
+                                {
+                                    <span class="badge bg-light text-dark border">@subject.Name</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">No faculty records yet.</div>
+        }
+    </div>
+</div>
+
+<!-- News (real data) -->
+<div id="news" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-2">
+        <div>
+            <span class="text-primary text-uppercase fw-bold small">LATEST NEWS</span>
+            <h2 class="fw-bold display-6 mt-1 mb-0">School Announcements</h2>
+        </div>
+    </div>
+    <div class="row g-4">
+        @if (Model.Announcements.Any())
+        {
+            foreach (var announcement in Model.Announcements)
+            {
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 bg-white h-100 shadow-sm">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-primary-subtle text-primary">Notice</span>
+                            <span class="text-muted small">@announcement.CreatedAt.ToString("yyyy-MM-dd")</span>
+                        </div>
+                        <h5 class="fw-bold mb-2 text-dark">@announcement.Title</h5>
+                        <p class="text-muted small mb-0">@announcement.Content</p>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">No announcements published yet.</div>
+        }
+    </div>
+</div>
+
+<!-- Testimonial -->
+<section class="my-5 py-5 text-center text-white" style="background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);">
+    <div class="container py-3">
+        <div class="fs-1 mb-2">"</div>
+        <blockquote class="fs-2 fw-medium mx-auto mb-4" style="max-width: 900px; line-height: 1.35;">
+            Greenwood Academy has transformed the way we manage education. The platform brings together students, teachers, and parents in a way that truly enhances the learning experience.
+        </blockquote>
+        <div class="d-flex align-items-center justify-content-center gap-3">
+            <div class="rounded-circle bg-white text-primary fw-bold d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">PS</div>
+            <div class="text-start">
+                <div class="fw-bold text-white">Patricia Summers</div>
+                <div class="small text-white-50">Parent of Grade 10 Student</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<div id="contact" class="container py-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-md-5">
+            <span class="text-primary text-uppercase fw-bold small">GET IN TOUCH</span>
+            <h2 class="fw-bold mb-3 text-dark">Contact Information</h2>
+            <p class="text-muted mb-4">Have questions about enrollment or our programs? We're here to help.</p>
+            <p class="mb-2"><i class="fa-solid fa-location-dot text-primary me-2"></i><strong>Address:</strong> 123 Education Lane, Springfield, IL 62701</p>
+            <p class="mb-2"><i class="fa-solid fa-phone text-primary me-2"></i><strong>Phone:</strong> +1 (555) 100-2000</p>
+            <p class="mb-0"><i class="fa-solid fa-envelope text-primary me-2"></i><strong>Email:</strong> admissions@greenwoodacademy.edu</p>
+        </div>
+        <div class="col-md-7">
+            <div class="card border-0 shadow-lg p-4 p-md-5 rounded-4 bg-white">
+                <h4 class="fw-bold mb-4 text-dark">Send us a message</h4>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted">Your Name</label>
+                        <input type="text" class="form-control py-2 rounded-3" placeholder="John Doe" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted">Email</label>
+                        <input type="email" class="form-control py-2 rounded-3" placeholder="john@example.com" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted">Message</label>
+                        <textarea class="form-control rounded-3" rows="4" placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary px-4 py-2 rounded-3 fw-semibold">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="py-5 text-white" style="background-color: #0f172a;">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">GA</div>
+                    <h5 class="fw-bold text-white mb-0">Greenwood Academy</h5>
+                </div>
+                <p class="small text-white-50" style="max-width: 320px;">Excellence in education since 1985. Nurturing minds, building character, shaping futures.</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="fw-bold text-white mb-3">Platform</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li><a href="#features" class="text-white-50 text-decoration-none">Features</a></li>
+                    <li><a href="#teachers" class="text-white-50 text-decoration-none">Teachers</a></li>
+                    <li><a asp-controller="Account" asp-action="Login" class="text-white-50 text-decoration-none">Portal Login</a></li>
+                    <li><a asp-controller="Account" asp-action="Register" class="text-white-50 text-decoration-none">Enrollment</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-bold text-white mb-3">Resources</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Academic Calendar</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Student Handbook</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Parent Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-bold text-white mb-3">Contact</h6>
+                <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
+                    <li>123 Education Lane</li>
+                    <li>Springfield, IL 62701</li>
+                    <li>+1 (555) 100-2000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-4 border-top border-secondary border-opacity-25 text-center small text-white-50">
+            &copy; 2026 Greenwood Academy. All rights reserved.
+        </div>
+    </div>
+</footer>

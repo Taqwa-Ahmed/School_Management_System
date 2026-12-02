@@ -1,0 +1,155 @@
+﻿@model School_Management_System.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var activities = ViewData["RecentActivities"] as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+}
+
+<!-- Main Containment Wrapper -->
+<div class="container-fluid px-3 px-md-4 py-2 overflow-x-hidden">
+
+    <!-- Top Administrative Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pt-2 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold text-dark mb-1 fs-3">Welcome back, Admin</h2>
+            <p class="text-muted mb-0 small">System-wide administration overview, analytics, and operational metrics.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-light bg-white border-0 shadow-sm rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                <i class="bi bi-bell text-secondary"></i>
+            </button>
+            <div class="d-flex align-items-center bg-white px-3 py-2 rounded-3 shadow-sm border-0 text-secondary small fw-medium">
+                <i class="bi bi-calendar-event me-2"></i>
+                <span>@DateTime.Now.ToString("MMM dd, yyyy")</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-4">
+        <!-- Total Students Card -->
+        <div class="col-12 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-medium small">Total Students</span>
+                    <div class="p-2 rounded-3" style="background-color: #eef4ff;">
+                        <i class="bi bi-people text-primary fs-5"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <h2 class="fw-bold text-dark mb-0 fs-1">@Model.TotalStudents</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Teachers Card -->
+        <div class="col-12 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-medium small">Total Teachers</span>
+                    <div class="p-2 rounded-3" style="background-color: #f0f2ff;">
+                        <i class="bi bi-person-badge fs-5" style="color: #4f46e5;"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <h2 class="fw-bold text-dark mb-0 fs-1">@Model.TotalTeachers</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Classes Card -->
+        <div class="col-12 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-medium small">Total Classes</span>
+                    <div class="p-2 rounded-3" style="background-color: #e6f7f0;">
+                        <i class="bi bi-book fs-5" style="color: #059669;"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <h2 class="fw-bold text-dark mb-0 fs-1">@Model.TotalClasses</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Subjects Card -->
+        <div class="col-12 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-medium small">Active Subjects</span>
+                    <div class="p-2 rounded-3" style="background-color: #fff7ed;">
+                        <i class="bi bi-journal-bookmark fs-5" style="color: #d97706;"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <h2 class="fw-bold text-dark mb-0 fs-1">@Model.TotalSubjects</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Section: Weekly Attendance & Activity Log -->
+    <div class="row g-3">
+        <!-- Weekly Attendance Metrics Chart -->
+        <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="fw-bold text-dark mb-1 fs-5">Weekly Attendance Metrics</h5>
+                    <p class="text-muted small mb-0">System-wide percentage tracking for current academic cycle</p>
+                </div>
+
+                <div class="attendance-chart-container d-flex align-items-end justify-content-around pt-5 pb-2 px-1 px-sm-3" style="height: 300px; width: 100%;">
+                    @foreach (var day in new[] { "Mon", "Tue", "Wed", "Thu", "Fri" })
+                    {
+                        var pct = Model.WeeklyAttendance != null && Model.WeeklyAttendance.ContainsKey(day) ? Model.WeeklyAttendance[day] : 0;
+                        var barHeight = Math.Max(pct, 5); // ensures empty days show a small base
+                        <div class="text-center d-flex flex-column align-items-center h-100 justify-content-end flex-fill" style="max-width: 48px;">
+                            <span class="fw-bold text-primary small mb-2">@pct%</span>
+                            <div class="rounded-3 w-100" style="background-color: #1d3b8a; height: @barHeight%; transition: height 0.3s;"></div>
+                            <span class="text-muted small mt-3 fw-medium">@day</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Log -->
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white h-100">
+                <div class="mb-3">
+                    <h5 class="fw-bold text-dark mb-1 fs-5">Recent Activity Log</h5>
+                    <p class="text-muted small mb-0">Live audit of updates, announcements and schedules</p>
+                </div>
+
+                <div class="d-flex flex-column justify-content-center h-100 py-4">
+                    @if (activities.Any())
+                    {
+                        @foreach (var activity in activities)
+                        {
+                            <div class="d-flex align-items-center gap-3 pb-2 pt-2 border-bottom">
+                                <div class="rounded-circle bg-light d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-clock-history text-secondary fs-6"></i>
+                                </div>
+                                <div class="text-truncate">
+                                    <p class="mb-0 text-dark small text-truncate">@activity.Description</p>
+                                    <span class="text-muted extra-small">@activity.Timestamp</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px;">
+                                <i class="bi bi-clock-history fs-4 text-muted"></i>
+                            </div>
+                            <h6 class="fw-semibold text-dark mb-1">No Recent Activity</h6>
+                            <p class="text-muted extra-small mb-0">System updates and logs will appear here once recorded.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
