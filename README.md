@@ -160,6 +160,23 @@ The remaining application screenshots are available in the [Screenshots folder](
 
 </details>
 
+## Collaboration & Development History
+
+This project was developed collaboratively by a team of three. The following screenshots provide a reference to the original repository's Git history and branches.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Commit History</strong><br/>
+      <img src="Screenshots/git-history-1.png" width="100%" alt="Original repository commit history"/>
+    </td>
+    <td width="50%" align="center">
+      <strong>Branch History</strong><br/>
+      <img src="Screenshots/git-history-2.png" width="100%" alt="Original repository branch history"/>
+    </td>
+  </tr>
+</table>
+
 ## Getting Started
 
 ### Prerequisites
