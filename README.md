@@ -162,19 +162,33 @@ https://github.com/user-attachments/assets/58c39148-ac87-4efe-9516-d62f139a06d0
 
 Here are some previews of the application's main interfaces.
 
+
 ### Application Preview
 
-![Screenshot 01](Screenshots/Screenshot%202026-12-02%20205842.png)
-
-![Screenshot 02](Screenshots/Screenshot%202026-12-02%20205855.png)
-
-![Screenshot 03](Screenshots/Screenshot%202026-12-02%20205912.png)
-
-![Screenshot 04](Screenshots/Screenshot%202026-12-02%20205919.png)
-
-![Screenshot 05](Screenshots/Screenshot%202026-12-02%20205930.png)
-
-![Screenshot 06](Screenshots/Screenshot%202026-12-02%20205942.png)
+<table>
+  <tr>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205842.png" width="100%" alt="Screenshot 01"/>
+    </td>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205855.png" width="100%" alt="Screenshot 02"/>
+    </td>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205912.png" width="100%" alt="Screenshot 03"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205919.png" width="100%" alt="Screenshot 04"/>
+    </td>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205930.png" width="100%" alt="Screenshot 05"/>
+    </td>
+    <td width="33%">
+      <img src="Screenshots/Screenshot%202026-12-02%20205942.png" width="100%" alt="Screenshot 06"/>
+    </td>
+  </tr>
+</table>
 
 ### More Screenshots
 
