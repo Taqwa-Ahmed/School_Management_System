@@ -1,6 +1,51 @@
+<div align="center">
+
+<img src="Screenshots/logo.svg" alt="School MS - School Management System" width="720"/>
+
 # School Management System
 
-A web-based School Management System built with **ASP.NET Core MVC** and **Entity Framework Core**, designed to centralize school administration and academic management.
+**Manage students, teachers, parents & academics, all in one place.**
+
+*Shaping tomorrow's leaders today.*
+
+<br/>
+
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?logo=dotnet&logoColor=white&labelColor=555555)
+![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF_Core-Code--First-512BD4?logo=dotnet&logoColor=white&labelColor=555555)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white&labelColor=7952B3)
+![Groq](https://img.shields.io/badge/Groq-AI_Drafting-F55036?logoColor=white)
+
+![Status](https://img.shields.io/badge/Status-Completed-2563EB?labelColor=555555)
+
+[Demo Video](#demo-video) · [Screenshots](#screenshots) · [Getting Started](#getting-started) · [Contributors](#contributors)
+
+</div>
+
+---
+
+## About
+
+**School MS** is a web-based school management platform built for **administrators, teachers, students, and parents**. Admins manage users, classes, subjects, and timetables. Teachers handle attendance, assignments, and grades. Students and parents follow timetables, attendance, and academic progress, all through role-specific dashboards.
+
+Built with **ASP.NET Core MVC** and **Entity Framework Core**, and includes an AI-powered announcement drafting tool using the Groq API.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Role-Based Access Control](#role-based-access-control)
+- [Technical Architecture](#technical-architecture)
+- [Technology Stack](#technology-stack)
+- [Database Design](#database-design)
+- [Project Structure](#project-structure)
+- [Demo Video](#demo-video)
+- [Screenshots](#screenshots)
+- [Collaboration & Development History](#collaboration--development-history)
+- [Getting Started](#getting-started)
+- [Configuration & Security Notes](#configuration--security-notes)
+- [Contributors](#contributors)
 
 ## Overview
 
@@ -40,10 +85,10 @@ The application provides different functionality according to user roles:
 
 | Role | Main Responsibilities |
 |---|---|
-| Admin | Manage users, roles, classes, timetables, and subjects |
-| Teacher | Manage attendance, assignments, grades, and timetables |
-| Student | View personal timetable, attendance history, and grades |
-| Parent | View child-related attendance records and academic progress |
+| **Admin** | Manage users, roles, classes, timetables, and subjects |
+| **Teacher** | Manage attendance, assignments, grades, and timetables |
+| **Student** | View personal timetable, attendance history, and grades |
+| **Parent** | View child-related attendance records and academic progress |
 
 ## Technical Architecture
 
