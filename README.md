@@ -284,8 +284,8 @@ This project was developed collaboratively by a team of three. The following scr
 
 This project was developed collaboratively by:
 
-1. **Taqwa Ahmed Abdalaziz**
-2. **Hazem Shaban**
-3. **Doaa Sorour**
+- [Taqwa Ahmed Abdalaziz](https://github.com/Taqwa-Ahmed)
+- [Hazem Shaban](https://github.com/hazemshaban925)
+- [Doaa Sorour](https://github.com/ds1533)
 
 **Repository:** [School Management System](https://github.com/Taqwa-Ahmed/School_Management_System)
